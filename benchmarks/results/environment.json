@@ -1,0 +1,11 @@
+{
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+  "logical_cores": 12,
+  "ram_gb": 15.7,
+  "os": "Windows-10-10.0.26300-SP0",
+  "python_version": "3.11.9",
+  "seed": 42,
+  "repeats": 7,
+  "warmups": 1,
+  "bruteforce_max_n": 10000
+}
