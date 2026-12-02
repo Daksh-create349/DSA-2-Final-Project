@@ -5,17 +5,7 @@ from src.utils import make_stats, validate_sessions
 
 
 def compute_max_concurrency(sessions: Sequence[Session]) -> int:
-    """Compute the maximum number of overlapping sessions at any instant.
-
-    Args:
-        sessions: Sequence of Session objects on [start, finish).
-
-    Returns:
-        Maximum number of active sessions simultaneously.
-
-    Complexity:
-        O(n log n) time, O(n) space for the event list.
-    """
+    """Compute max overlapping sessions at any instant; O(n log n) time."""
     validated = validate_sessions(sessions)
     if not validated:
         return 0
@@ -39,17 +29,7 @@ def compute_max_concurrency(sessions: Sequence[Session]) -> int:
 def allocate_rooms_sweep(
     sessions: Sequence[Session],
 ) -> tuple[dict[int, int], int, dict[str, int]]:
-    """Assign sessions to minimum rooms using sweep-line events and a free-room stack.
-
-    Args:
-        sessions: Sequence of Session objects on [start, finish).
-
-    Returns:
-        Tuple of (session_id -> 1-based room_id, rooms_used, operation stats).
-
-    Complexity:
-        O(n log n) time, O(n) space for events and output.
-    """
+    """Assign rooms using sweep-line events and a free-room stack; O(n log n)."""
     validated = validate_sessions(sessions)
     if not validated:
         return {}, 0, make_stats()

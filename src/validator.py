@@ -27,20 +27,7 @@ def validate_allocation(
     rooms_used: int,
     expected_max_concurrency: int | None = None,
 ) -> tuple[bool, list[str]]:
-    """Verify overlap safety, bijection, room contiguity, and optimality.
-
-    Args:
-        sessions: Input Session sequence.
-        assignments: Mapping of session.id to 1-based room number.
-        rooms_used: Total number of rooms reported by the algorithm.
-        expected_max_concurrency: Optional precomputed concurrency oracle.
-
-    Returns:
-        (True, []) if valid, otherwise (False, list_of_error_messages).
-
-    Complexity:
-        O(n log n) time, O(n) space.
-    """
+    """Verify overlap safety, bijection, room contiguity, and optimality."""
     validated = validate_sessions(sessions)
     errors: list[str] = []
 

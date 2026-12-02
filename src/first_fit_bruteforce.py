@@ -7,17 +7,7 @@ from src.utils import make_stats, sort_sessions_by_start, validate_sessions
 def allocate_rooms_bruteforce(
     sessions: Sequence[Session],
 ) -> tuple[dict[int, int], int, dict[str, int]]:
-    """Assign sessions by linearly scanning all existing rooms for the first free one.
-
-    Args:
-        sessions: Sequence of Session objects on [start, finish).
-
-    Returns:
-        Tuple of (session_id -> 1-based room_id, rooms_used, operation stats).
-
-    Complexity:
-        O(n log n + n * k) time (O(n^2) worst case), O(n) space.
-    """
+    """Assign sessions by linearly scanning open rooms; O(n log n + n*k) time."""
     ordered = sort_sessions_by_start(validate_sessions(sessions))
     if not ordered:
         return {}, 0, make_stats()

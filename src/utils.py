@@ -4,17 +4,7 @@ from src.models import MAX_SESSIONS, Session
 
 
 def validate_sessions(sessions: Sequence[Session]) -> list[Session]:
-    """Validate input collection, types, bounds, and id uniqueness.
-
-    Args:
-        sessions: Sequence of Session objects.
-
-    Returns:
-        A shallow list copy of the validated sessions.
-
-    Complexity:
-        O(n) time and O(n) auxiliary space for the seen-id set.
-    """
+    """Validate input collection, types, bounds, and id uniqueness; O(n)."""
     if isinstance(sessions, (str, bytes)) or not isinstance(sessions, Sequence):
         raise ValueError(
             f"sessions must be a sequence of Session, got {type(sessions).__name__}"
@@ -38,17 +28,7 @@ def validate_sessions(sessions: Sequence[Session]) -> list[Session]:
 
 
 def sort_sessions_by_start(sessions: Sequence[Session]) -> list[Session]:
-    """Return sessions sorted by (start, finish, id) for deterministic runs.
-
-    Args:
-        sessions: Validated sequence of Session objects.
-
-    Returns:
-        New list sorted by start time, then finish time, then id.
-
-    Complexity:
-        O(n log n) time, O(n) space.
-    """
+    """Return sessions sorted by (start, finish, id); O(n log n) time."""
     return sorted(sessions, key=lambda s: (s.start, s.finish, s.id))
 
 

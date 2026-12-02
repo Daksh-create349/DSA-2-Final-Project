@@ -53,32 +53,12 @@ def _run_greedy_heap(
 def allocate_rooms_greedy(
     sessions: Sequence[Session],
 ) -> tuple[dict[int, int], int, dict[str, int]]:
-    """Assign sessions to minimum rooms using start-time sorting and a min-heap.
-
-    Args:
-        sessions: Sequence of validated Session objects on [start, finish).
-
-    Returns:
-        Tuple of (session_id -> 1-based room_id, rooms_used, operation stats).
-
-    Complexity:
-        O(n log n) time, O(k) heap space plus O(n) for sorted list and output.
-    """
+    """Assign sessions to minimum rooms via start sort and min-heap; O(n log n)."""
     return _run_greedy_heap(sessions, allow_equal_boundary=True)
 
 
 def allocate_rooms_strict_lt(
     sessions: Sequence[Session],
 ) -> tuple[dict[int, int], int, dict[str, int]]:
-    """Demonstrate the flawed strict-< reuse rule that wastes rooms at touch points.
-
-    Args:
-        sessions: Sequence of Session objects.
-
-    Returns:
-        Tuple of (session_id -> 1-based room_id, rooms_used, operation stats).
-
-    Complexity:
-        O(n log n) time, O(n) space.
-    """
+    """Demonstrate the flawed strict-< reuse rule that wastes rooms at touch points."""
     return _run_greedy_heap(sessions, allow_equal_boundary=False)
