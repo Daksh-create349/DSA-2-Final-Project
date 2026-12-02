@@ -33,10 +33,8 @@ case87-interval-partitioning/
     results/                 results.csv, summary_table.md, environment.json, convention_demo.csv
     figures/                 G1 through G7 PNG figures
   docs/
-    01_Algorithm_Design_Document.{docx,pdf}
-    03_Analytical_Report.{docx,pdf}
-    04_Presentation.{pptx,pdf}
-    05_Viva_Preparation.{docx,pdf}
+    Report/                  Case87_Report_DakshRanjanSrivastava_150096725087.{docx,pdf}
+    PPT/                     Case87_Presentation_DakshRanjanSrivastava_150096725087.{pptx,pdf}
 ```
 
 ## Setup
@@ -63,7 +61,7 @@ pytest -v --cov=src --cov-report=term-missing
 Run lint checks:
 
 ```bash
-ruff check src tests benchmarks docs
+ruff check src tests benchmarks
 ```
 
 Run benchmarks (takes roughly 15-20 minutes because `n = 1,000,000` runs across 8 datasets with 7 repeats plus `tracemalloc`):
@@ -76,15 +74,6 @@ Regenerate all 7 plots from `benchmarks/results/results.csv`:
 
 ```bash
 python benchmarks/make_plots.py
-```
-
-Regenerate Word/PowerPoint/PDF documents (requires Microsoft Office on Windows):
-
-```bash
-python docs/generate_design_doc.py
-python docs/generate_report.py
-python docs/generate_slides.py
-python docs/generate_viva.py
 ```
 
 ## Approaches Implemented
@@ -101,7 +90,7 @@ python docs/generate_viva.py
 
 ## Reproducibility and Mapping to Report
 
-Every number in `docs/03_Analytical_Report.pdf` and all 7 plots come from `benchmarks/results/results.csv` and `benchmarks/results/convention_demo.csv` generated with `SEED = 42`. Hardware details are saved in `benchmarks/results/environment.json`.
+Every number in `docs/Report/Case87_Report_DakshRanjanSrivastava_150096725087.pdf` and all 7 plots come from `benchmarks/results/results.csv` and `benchmarks/results/convention_demo.csv` generated with `SEED = 42`. Hardware details are saved in `benchmarks/results/environment.json`.
 
 ## How to Verify
 
