@@ -1,5 +1,5 @@
-from pathlib import Path
 import random
+from pathlib import Path
 
 from src.first_fit_bruteforce import allocate_rooms_bruteforce
 from src.generators import (
@@ -51,9 +51,7 @@ def main() -> None:
         1,
     )
 
-    _, wrong_rooms, _ = allocate_rooms_strict_lt(
-        [Session(1, 1, 3), Session(2, 3, 5)]
-    )
+    _, wrong_rooms, _ = allocate_rooms_strict_lt([Session(1, 1, 3), Session(2, 3, 5)])
     record(
         "4. Strict-< convention demo",
         "rooms=2 (extra room)",

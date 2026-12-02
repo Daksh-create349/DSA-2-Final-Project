@@ -1,5 +1,5 @@
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 from typing import Union
 
 Number = Union[int, float]
@@ -16,14 +16,12 @@ def _check_number(value: object, field_name: str, session_id: object) -> None:
             f"got {type(value).__name__}"
         )
     if not math.isfinite(value):
-        raise ValueError(
-            f"Session {session_id}: {field_name} ({value}) must be finite"
-        )
+        raise ValueError(f"Session {session_id}: {field_name} ({value}) must be finite")
 
 
 @dataclass(frozen=True)
 class Session:
-    """Represents one scheduled lab session on the half-open interval [start, finish)."""
+    """Represents a lab session on the half-open interval [start, finish)."""
 
     id: int
     start: Number
@@ -37,9 +35,7 @@ class Session:
         _check_number(self.start, "start", self.id)
         _check_number(self.finish, "finish", self.id)
         if self.start < 0:
-            raise ValueError(
-                f"Session {self.id}: start ({self.start}) must be >= 0"
-            )
+            raise ValueError(f"Session {self.id}: start ({self.start}) must be >= 0")
         if self.finish > MAX_TIME:
             raise ValueError(
                 f"Session {self.id}: finish ({self.finish}) must be <= {MAX_TIME}"

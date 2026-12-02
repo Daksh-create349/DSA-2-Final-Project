@@ -48,9 +48,7 @@ def generate_no_overlap(n: int, seed: int = SEED) -> list[Session]:
     return sessions
 
 
-def generate_nested(
-    n: int, seed: int = SEED, block_depth: int = 32
-) -> list[Session]:
+def generate_nested(n: int, seed: int = SEED, block_depth: int = 32) -> list[Session]:
     """Generate sessions arranged in nested blocks of depth up to block_depth."""
     rng = random.Random(seed)
     sessions: list[Session] = []
@@ -66,9 +64,7 @@ def generate_nested(
     return sessions
 
 
-def generate_many_ties(
-    n: int, seed: int = SEED, num_starts: int = 20
-) -> list[Session]:
+def generate_many_ties(n: int, seed: int = SEED, num_starts: int = 20) -> list[Session]:
     """Generate n sessions sharing only a small set of start timestamps."""
     rng = random.Random(seed)
     start_choices = [i * 10 for i in range(num_starts)]

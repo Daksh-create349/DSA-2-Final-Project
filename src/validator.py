@@ -44,7 +44,11 @@ def validate_allocation(
     validated = validate_sessions(sessions)
     errors: list[str] = []
 
-    if isinstance(rooms_used, bool) or not isinstance(rooms_used, int) or rooms_used < 0:
+    if (
+        isinstance(rooms_used, bool)
+        or not isinstance(rooms_used, int)
+        or rooms_used < 0
+    ):
         return False, [f"Invalid rooms_used: {rooms_used}"]
 
     expected_ids = {s.id for s in validated}
@@ -52,7 +56,9 @@ def validate_allocation(
     if expected_ids != assigned_ids:
         missing = sorted(expected_ids - assigned_ids)
         extra = sorted(assigned_ids - expected_ids)
-        errors.append(f"Assignment key mismatch: missing={missing[:5]}, extra={extra[:5]}")
+        errors.append(
+            f"Assignment key mismatch: missing={missing[:5]}, extra={extra[:5]}"
+        )
         return False, errors
 
     by_room: dict[int, list[Session]] = defaultdict(list)

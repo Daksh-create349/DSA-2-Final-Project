@@ -1,12 +1,12 @@
 import csv
-from dataclasses import dataclass
 import json
-from pathlib import Path
 import platform
 import statistics
 import sys
 import time
 import tracemalloc
+from dataclasses import dataclass
+from pathlib import Path
 from typing import Callable, Sequence
 
 import psutil
@@ -36,9 +36,7 @@ BRUTEFORCE_MAX_N = 10_000
 REPEATS = 7
 WARMUPS = 1
 
-AlgorithmFn = Callable[
-    [Sequence[Session]], tuple[dict[int, int], int, dict[str, int]]
-]
+AlgorithmFn = Callable[[Sequence[Session]], tuple[dict[int, int], int, dict[str, int]]]
 
 
 @dataclass(frozen=True)
@@ -185,7 +183,8 @@ def save_summary_markdown(rows: list[BenchmarkRow], path: Path) -> None:
         f"Seed: {SEED}, Repeats: {REPEATS} (1 warm-up discarded).",
         "",
         "| Size | Dataset | Approach | Mean (ms) | Median (ms) | Std (ms) "
-        "| Comparisons | Heap Ops | Peak Mem (KB) | Rooms | Max Concurrency | Validator |",
+        "| Comparisons | Heap Ops | Peak Mem (KB) | Rooms | Max Concurrency "
+        "| Validator |",
         "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     for row in rows:
@@ -204,7 +203,9 @@ def run_convention_demo(out_path: Path) -> None:
     stream_counts = [1, 5, 10, 25, 50]
     with out_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["parallel_streams", "sessions", "rooms_half_open_le", "rooms_strict_lt"])
+        writer.writerow(
+            ["parallel_streams", "sessions", "rooms_half_open_le", "rooms_strict_lt"]
+        )
         for streams in stream_counts:
             sessions: list[Session] = []
             sid = 1
@@ -243,10 +244,7 @@ def main() -> None:
         for dataset_name, sessions in datasets.items():
             oracle = compute_max_concurrency(sessions)
             for approach_name, fn in approaches:
-                if (
-                    approach_name == "first_fit_bruteforce"
-                    and size > BRUTEFORCE_MAX_N
-                ):
+                if approach_name == "first_fit_bruteforce" and size > BRUTEFORCE_MAX_N:
                     continue
                 print(
                     f"  Running {approach_name} on {dataset_name} (n={size:,})...",

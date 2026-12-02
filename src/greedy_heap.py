@@ -12,7 +12,7 @@ def _run_greedy_heap(
     if not ordered:
         return {}, 0, make_stats()
 
-    # Heap stores (room_finish_time, room_id) so heap[0] is always the earliest-free room.
+    # Heap stores (finish_time, room_id) so heap[0] is the earliest-free room.
     free_heap: list[tuple[Number, int]] = []
     assignments: dict[int, int] = {}
     rooms_used = 0

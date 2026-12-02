@@ -1,6 +1,6 @@
 import csv
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -148,13 +148,19 @@ def plot_g4_peak_memory(df: pd.DataFrame, out_dir: Path) -> None:
             "D",
             "Greedy + Heap (fully overlapping, k=n)",
         ),
-        ("random", "first_fit_bruteforce", "#d62728", "s", "First-Fit Brute Force (random)"),
+        (
+            "random",
+            "first_fit_bruteforce",
+            "#d62728",
+            "s",
+            "First-Fit Brute Force (random)",
+        ),
         ("random", "sweep_line", "#2ca02c", "^", "Sweep-Line (random)"),
     ]
     for dataset, approach, color, marker, label in series:
-        part = df[(df["dataset"] == dataset) & (df["approach"] == approach)].sort_values(
-            "size"
-        )
+        part = df[
+            (df["dataset"] == dataset) & (df["approach"] == approach)
+        ].sort_values("size")
         ax.plot(
             part["size"],
             part["peak_memory_kb"] / 1024.0,
@@ -225,13 +231,17 @@ def plot_g6_concurrency_step(out_dir: Path) -> None:
     _, rooms_used, _ = allocate_rooms_greedy(sessions)
 
     times = sorted({s.start for s in sessions} | {s.finish for s in sessions} | {0, 13})
-    counts = [
-        sum(1 for s in sessions if s.start <= t < s.finish)
-        for t in times
-    ]
+    counts = [sum(1 for s in sessions if s.start <= t < s.finish) for t in times]
 
     fig, ax = plt.subplots(figsize=(7.5, 3.8))
-    ax.step(times, counts, where="post", color="#1f77b4", linewidth=2.2, label="Active sessions")
+    ax.step(
+        times,
+        counts,
+        where="post",
+        color="#1f77b4",
+        linewidth=2.2,
+        label="Active sessions",
+    )
     ax.axhline(
         y=rooms_used,
         color="#d62728",

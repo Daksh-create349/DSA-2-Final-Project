@@ -211,10 +211,7 @@ def test_hand_worked_example_matches_exact_assignments() -> None:
         ),
         # Staircase overlap of width 2
         (
-            [
-                Session(id=i, start=i * 2, finish=i * 2 + 3)
-                for i in range(1, 8)
-            ],
+            [Session(id=i, start=i * 2, finish=i * 2 + 3) for i in range(1, 8)],
             2,
         ),
         # Many equal starts with staggered finishes
