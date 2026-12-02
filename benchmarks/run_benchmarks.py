@@ -200,19 +200,21 @@ def save_summary_markdown(rows: list[BenchmarkRow], path: Path) -> None:
 
 
 def run_convention_demo(out_path: Path) -> None:
-    """Compare <= vs < reuse rule on back-to-back chains of varying length."""
-    demo_sizes = [10, 50, 100, 500, 1_000]
+    """Compare <= vs < reuse rule on k parallel back-to-back session pairs."""
+    stream_counts = [1, 5, 10, 25, 50]
     with out_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["size", "rooms_half_open_le", "rooms_strict_lt"])
-        for size in demo_sizes:
-            chain = [
-                Session(id=i + 1, start=i * 5, finish=(i + 1) * 5)
-                for i in range(size)
-            ]
-            _, le_rooms, _ = allocate_rooms_greedy(chain)
-            _, lt_rooms, _ = allocate_rooms_strict_lt(chain)
-            writer.writerow([size, le_rooms, lt_rooms])
+        writer.writerow(["parallel_streams", "sessions", "rooms_half_open_le", "rooms_strict_lt"])
+        for streams in stream_counts:
+            sessions: list[Session] = []
+            sid = 1
+            for _ in range(streams):
+                sessions.append(Session(id=sid, start=0, finish=5))
+                sessions.append(Session(id=sid + 1, start=5, finish=10))
+                sid += 2
+            _, le_rooms, _ = allocate_rooms_greedy(sessions)
+            _, lt_rooms, _ = allocate_rooms_strict_lt(sessions)
+            writer.writerow([streams, len(sessions), le_rooms, lt_rooms])
 
 
 def main() -> None:

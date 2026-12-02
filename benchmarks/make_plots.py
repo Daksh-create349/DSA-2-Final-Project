@@ -254,41 +254,54 @@ def plot_g6_concurrency_step(out_dir: Path) -> None:
 
 def plot_g7_convention_demo(demo_csv: Path, out_dir: Path) -> None:
     """G7: Room count under <= (half-open) vs < (strict) on back-to-back sessions."""
-    sizes: list[int] = []
+    labels: list[str] = []
     le_rooms: list[int] = []
     lt_rooms: list[int] = []
     with demo_csv.open("r", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
         for row in reader:
-            sizes.append(int(row["size"]))
+            streams = int(row["parallel_streams"])
+            n_sess = int(row["sessions"])
+            labels.append(f"k={streams}\n(n={n_sess})")
             le_rooms.append(int(row["rooms_half_open_le"]))
             lt_rooms.append(int(row["rooms_strict_lt"]))
 
-    x = np.arange(len(sizes))
+    x = np.arange(len(labels))
     width = 0.36
     fig, ax = plt.subplots(figsize=(7.5, 4.4))
-    ax.bar(
+    bars_le = ax.bar(
         x - width / 2,
         le_rooms,
         width,
         color="#2ca02c",
         label="Half-open [start, finish) using <=",
     )
-    ax.bar(
+    bars_lt = ax.bar(
         x + width / 2,
         lt_rooms,
         width,
         color="#d62728",
         label="Strict < rule (poor convention)",
     )
-    ax.set_yscale("log")
+    for bar in list(bars_le) + list(bars_lt):
+        height = bar.get_height()
+        ax.text(
+            bar.get_x() + bar.get_width() / 2.0,
+            height + 1.5,
+            f"{int(height)}",
+            ha="center",
+            va="bottom",
+            fontsize=8.5,
+        )
+
+    ax.set_ylim(0, max(lt_rooms) * 1.18)
     ax.set_xticks(x)
-    ax.set_xticklabels([f"n={s}" for s in sizes])
-    ax.set_xlabel("Back-to-Back Chain Length (n)")
-    ax.set_ylabel("Rooms Allocated (log scale)")
+    ax.set_xticklabels(labels)
+    ax.set_xlabel("Concurrent Back-to-Back Streams (k) and Total Sessions (n)")
+    ax.set_ylabel("Rooms Allocated (count)")
     ax.set_title("G7: Effect of Endpoint Reuse Convention on Back-to-Back Sessions")
     ax.grid(True, axis="y", linestyle="--", alpha=0.4)
-    ax.legend()
+    ax.legend(loc="upper left")
     fig.tight_layout()
     fig.savefig(out_dir / "G7_convention_demo.png", dpi=DPI)
     plt.close(fig)
