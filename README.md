@@ -64,11 +64,9 @@ flowchart TD
 ```text
 .
 ├── .gitignore
-├── LINKS_TO_UPDATE.md
 ├── README.md
 ├── pyproject.toml
 ├── requirements.txt
-├── submission_checklist.md
 ├── src/
 │   ├── __init__.py
 │   ├── models.py                # Session dataclass + numeric/bounds ValueError checks
