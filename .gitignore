@@ -11,3 +11,6 @@ htmlcov/
 *.tmp
 ~$*.docx
 ~$*.pptx
+Case87_*.zip
+Sample Report.docx
+Sample PPT.pptx
