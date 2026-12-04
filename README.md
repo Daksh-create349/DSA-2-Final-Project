@@ -113,7 +113,7 @@ flowchart TD
 
 ## 5. Setup & Reproducibility Commands
 
-Tested on **Python 3.11.9** (`12th Gen Intel(R) Core(TM) i5-12450H`, 12 logical cores, `15.7 GB` RAM, `Windows-10-10.0.26300-SP0`, fixed `SEED = 42`).
+Tests and lint verified on **Python 3.11.16** (`Apple M4`, 10 logical cores, `16.0 GB` RAM, `macOS-27.0.1-arm64-arm-64bit`, fixed `SEED = 42`; also verified on **Python 3.14.5**). Reference benchmark results in `benchmarks/results/` were recorded on **Python 3.11.9** (`12th Gen Intel(R) Core(TM) i5-12450H`, 12 logical cores, `15.7 GB` RAM, `Windows-10-10.0.26300-SP0`).
 
 ```bash
 python -m venv .venv
@@ -142,8 +142,9 @@ python benchmarks/make_plots.py
 
 ```text
 $ pytest -v --cov=src --cov-report=term-missing
-============================= test session starts =============================
-platform win32 -- Python 3.11.9, pytest-8.3.5, pluggy-1.6.0
+============================= test session starts ==============================
+platform darwin -- Python 3.11.16, pytest-9.2.0, pluggy-1.7.0
+plugins: cov-7.1.0
 collected 32 items
 
 tests/test_cases.py::test_empty_input_uses_zero_rooms PASSED             [  3%]
@@ -155,19 +156,22 @@ tests/test_cases.py::test_randomised_cross_check_500_cases PASSED        [ 93%]
 tests/test_cases.py::test_generators_produce_valid_sessions PASSED       [ 96%]
 tests/test_cases.py::test_validator_catches_corrupted_assignments PASSED [100%]
 
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.11.16-final-0 _______________
+
 Name                          Stmts   Miss  Cover   Missing
 -----------------------------------------------------------
-src\__init__.py                   0      0   100%
-src\first_fit_bruteforce.py      23      0   100%
-src\generators.py                83      0   100%
-src\greedy_heap.py               36      0   100%
-src\models.py                    27      0   100%
-src\sweep_line.py                42      0   100%
-src\utils.py                     21      0   100%
-src\validator.py                 46      0   100%
+src/__init__.py                   0      0   100%
+src/first_fit_bruteforce.py      23      0   100%
+src/generators.py                83      0   100%
+src/greedy_heap.py               36      0   100%
+src/models.py                    27      0   100%
+src/sweep_line.py                42      0   100%
+src/utils.py                     21      0   100%
+src/validator.py                 46      0   100%
 -----------------------------------------------------------
 TOTAL                           278      0   100%
-============================= 32 passed in 0.58s ==============================
+============================== 32 passed in 0.17s ==============================
 ```
 
 ### Lint Check Output
